@@ -1,0 +1,120 @@
+﻿<Window x:Class="MovieLibrary.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MovieLibrary"
+        mc:Ignorable="d"
+        Title="Моя колекція фільмів" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.5*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Padding="10" Background="#F0F0F0">
+            <StackPanel>
+                <TextBlock Text="Фільтрація:" FontWeight="Bold" Margin="0,0,0,5"/>
+
+                <Label Content="Жанр:"/>
+                <ComboBox x:Name="CmbFilterGenre" Margin="0,0,0,10" SelectionChanged="Filter_SelectionChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <Label Content="Режисер:"/>
+                <ComboBox x:Name="CmbFilterDirector" Margin="0,0,0,10" SelectionChanged="Filter_SelectionChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <Button x:Name="BtnResetFilters" Content="Скинути фільтри" Click="BtnResetFilters_Click" Margin="0,0,0,10"/>
+
+                <DataGrid x:Name="MoviesDataGrid" Height="400" AutoGenerateColumns="False" 
+                          IsReadOnly="True" SelectionChanged="MoviesDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Назва" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="Рік" Binding="{Binding ReleaseYear}" Width="60"/>
+                        <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="60"/>
+                        <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="*"/>
+                        <DataGridTextColumn Header="Режисер" Binding="{Binding Director.Name}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Padding="10" Background="WhiteSmoke">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.5*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="FormStackPanel">
+                        <TextBlock Text="Інформація про фільм:" FontWeight="Bold" Margin="0,0,0,10" FontSize="16"/>
+
+                        <TextBox x:Name="TxtMovieId" Visibility="Collapsed"/>
+
+                        <Label Content="Назва:"/>
+                        <TextBox x:Name="TxtTitle" Margin="0,0,0,10"/>
+
+                        <Label Content="Рік виходу:"/>
+                        <TextBox x:Name="TxtYear" Margin="0,0,0,10"/>
+
+                        <Label Content="Рейтинг (1-10):"/>
+                        <TextBox x:Name="TxtRating" Margin="0,0,0,10"/>
+
+                        <Label Content="Жанр:"/>
+                        <ComboBox x:Name="CmbGenre" Margin="0,0,0,10">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <Label Content="Режисер:"/>
+                        <ComboBox x:Name="CmbDirector" Margin="0,0,0,10">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <Button x:Name="BtnAdd" Content="Додати" Click="BtnAdd_Click" Margin="0,10,0,5" Background="#FF3C8E3F" Foreground="White" Padding="5"/>
+                        <Button x:Name="BtnUpdate" Content="Оновити" Click="BtnUpdate_Click" Margin="0,0,0,5" Background="#FFD6A300" Foreground="White" Padding="5"/>
+                        <Button x:Name="BtnDelete" Content="Видалити" Click="BtnDelete_Click" Margin="0,0,0,5" Background="#FFB72E2E" Foreground="White" Padding="5"/>
+                        <Button x:Name="BtnClearForm" Content="Очистити форму" Click="BtnClearForm_Click" Margin="0,10,0,0" Padding="5"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Column="2" BorderBrush="LightGray" BorderThickness="1" Padding="10" Background="White" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="Додати нове:" FontWeight="Bold" Margin="0,0,0,15" Foreground="Gray"/>
+
+                        <TextBlock Text="Новий Жанр:" Margin="0,0,0,3" FontSize="11"/>
+                        <TextBox x:Name="TxtNewGenre" Margin="0,0,0,5"/>
+                        <Button Content="Зберегти" Click="BtnAddGenre_Click" Background="#FFDDDDDD" Margin="0,0,0,20" FontSize="11"/>
+
+                        <Separator Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Новий Режисер:" Margin="0,0,0,3" FontSize="11"/>
+                        <TextBox x:Name="TxtNewDirector" Margin="0,0,0,5"/>
+                        <Button Content="Зберегти" Click="BtnAddDirector_Click" Background="#FFDDDDDD" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
